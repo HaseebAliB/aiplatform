@@ -1,0 +1,46 @@
+spring:
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_platform
+    username: aiuser
+    password: aipassword
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+      defaults:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+
+app:
+
+  providers:
+
+    openai:
+      enabled: true
+
+    claude:
+      enabled: true
+
+    ollama:
+      enabled: true
+
+  cache:
+    enabled: false
